@@ -1,14 +1,15 @@
 # WonOS Software License
 
-**License Version 1.1 · Effective 2026-12-08**
+**License Version 1.2 · Effective 2026-12-22**
 
 > ## READ THIS BEFORE YOU USE THE SOFTWARE
 >
 > WonOS is **proprietary, source-available software. It is not open source.**
 > You may *look at* the code to decide whether you want a license, but you may
 > not *use* it until you have asked for a license, been granted one, and paid
-> for it. By installing, running, copying or otherwise using the Software you
-> agree to every term below. **If you do not agree, do not use the Software.**
+> for it. By downloading, installing, running, copying or otherwise using the Software
+> you agree to every term below, **including the Argument on authorship in Section 13
+> and Exhibit A**. **If you do not agree, do not download or use the Software.**
 
 ## Summary (plain language, not legally binding; the numbered sections control)
 
@@ -20,6 +21,7 @@
 | **AI** | **No AI of any kind on this code** (no scanning, no assistants, no training) unless the Licensor grants *you personally* permission. |
 | **Other limits** | No reverse engineering. Not for educational use. |
 | **Source** | Anyone can read it. Licensed users can change it for their own use. Sharing or selling it, changed or not, still needs permission. |
+| **Authorship** | Downloading it means you agree that work made with AI under a human's complete guidance is that human's work, and you are held to that (Section 13). |
 | **Warranty** | None. No guarantee of any kind, including security. |
 | **Versions** | The Licensor may publish new license versions. Earlier versions of the Software stay covered, for use or viewing. |
 
@@ -305,7 +307,7 @@ fees are refunded.
 11.4 A breach of Section 6 may cause harm that money cannot fix. The Licensor may ask a
 court for an injunction in addition to any other remedy.
 
-11.5 Sections 2.3, 6, 9, 10, 11 and 12 survive the end of this License.
+11.5 Sections 2.3, 6, 9, 10, 11, 12 and 13 and Exhibit A survive the end of this License.
 
 ## 12. General
 
@@ -327,5 +329,69 @@ You may not.
 
 12.5 **Contact.** Questions, license requests and AI Permission requests go to
 [CONTACT EMAIL OR URL].
+
+## 13. Authorship and the Argument
+
+13.1 **Agreement by download.** Everyone who downloads, clones, copies, installs, runs or
+uses any part of the Software agrees to this Section 13 and to Exhibit A (the
+"**Argument**"), and agrees to be held to them. This applies with or without a paid Term.
+Agreeing gives no right to use the Software.
+
+13.2 **What You agree.** You agree that:
+
+- (a) between You and the Licensor, the Argument is the accepted basis for deciding what
+  is protected in work made with AI under human guidance;
+- (b) the Software, including the parts made with AI tools under the Licensor's guidance,
+  is the Licensor's copyrighted work;
+- (c) You will not dispute, or help anyone else dispute, the Licensor's copyright in the
+  Software or ownership of it on the ground that AI was used to create it;
+- (d) You will not copy or use any part of the Software on the ground that AI generated it
+  and it is therefore free to take; and
+- (e) You are held to the same standard: any claim You make to work created with AI from
+  or for the Software is judged by the Argument, and gives You no rights in the Software.
+
+13.3 **Independent work.** This Section does not stop You from creating Your own software,
+ideas or methods independently, without copying the Software.
+
+13.4 **The Licensor's position.** The Argument is the Licensor's position. It is not a
+statement that any court or copyright office has adopted it.
+
+## Exhibit A: The Argument
+
+**Position.** Work made with AI under the complete guidance of a human is that human's
+copyrightable work. Any steps a person logically creates are copyrightable if using them
+results in a repeatable pattern.
+
+**The model**
+
+1. Text, pictures, 3D models and video can each be written as a list of values. Each
+   possible work is a point in a logical space, and creating a work is travelling from a
+   starting point to a chosen end point.
+2. A logical concept can be represented in a repeatable way, as a word can be copied and
+   pasted. A logic circuit is a single word of this kind.
+3. An AI model is a logical arithmetic machine built from such circuits. It crosses the
+   gap from start to end by computing lists of values until it reaches a result.
+
+**The argument**
+
+1. Copyright asks for independent creation and a minimal degree of creativity, fixed in a
+   form that can be perceived, directly or with the aid of a machine.
+2. Using a machine does not end authorship. A photograph is protected because of the
+   photographer's choices.
+3. The circuits are not an author. The expression in a result is determined by the human
+   who guides them, or by nobody.
+4. When the human chooses, limits and corrects until the result is what they specified,
+   the machine's part is mechanical execution.
+5. The same steps could be worked by hand, though that would take astronomically long.
+   Reaching the same goal the same way within a lifetime does not move authorship to the
+   machine.
+6. When the same guidance leads to the same result, the result follows from the guidance.
+7. Extrapolation, the machine filling gaps, can help reach the desired result, but it is
+   not needed and is often not wanted. The human steers and corrects it, so the result is
+   the human's.
+8. Code made this way is protected like other code: its expression and arrangement belong
+   to the human whose guidance determined them.
+
+---
 
 For the betterment of humanity.

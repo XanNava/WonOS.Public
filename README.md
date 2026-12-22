@@ -12,7 +12,9 @@
 > - **No reverse engineering.** **No educational use.**
 > - **No warranty and no security guarantee.**
 >
-> Full terms: **[LICENSE.md](LICENSE.md)**. By using the software you agree to them.
+> Full terms: **[LICENSE.md](LICENSE.md)**. By downloading or using the software you agree
+> to them, including the argument on AI authorship (Section 13 and Exhibit A), and to be
+> held to it.
 
 ## Project docs
 
