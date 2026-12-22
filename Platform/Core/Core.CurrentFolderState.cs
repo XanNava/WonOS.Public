@@ -1,4 +1,4 @@
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 // The one piece of session-like state this app has: which folder /ls,
 // /cat, /make, /run, /exec (and friends) currently apply to. Persisted to
@@ -14,7 +14,7 @@ namespace BetterOS.Core;
 // stays where that Shell was, rather than jumping to whichever folder
 // another Shell went to last.
 public sealed class CurrentFolderState : ICurrentFolder {
-	public const string ProcessVariable = "BETTEROS_SHELL_FOLDER";
+	public const string ProcessVariable = "WONOS_SHELL_FOLDER";
 
 	private string folder = "";
 

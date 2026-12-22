@@ -2,19 +2,19 @@
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
-		<AssemblyName>BetterOS</AssemblyName>
+		<AssemblyName>WonOS</AssemblyName>
 		<TargetFramework>net8.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<RootNamespace>BetterOS.Platform.Shell</RootNamespace>
+		<RootNamespace>WonOS.Platform.Shell</RootNamespace>
 		<InvariantGlobalization>true</InvariantGlobalization>
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Contracts\BetterOS.IDT.csproj" />
-	  <ProjectReference Include="..\Core\BetterOS.Core.csproj" />
-	  <ProjectReference Include="..\Graphics\BetterOS.Graphics.csproj" />
-	  <ProjectReference Include="..\Hosting\BetterOS.Hosting.csproj" />
+	  <ProjectReference Include="..\Contracts\WonOS.IDT.csproj" />
+	  <ProjectReference Include="..\Core\WonOS.Core.csproj" />
+	  <ProjectReference Include="..\Graphics\WonOS.Graphics.csproj" />
+	  <ProjectReference Include="..\Hosting\WonOS.Hosting.csproj" />
 	</ItemGroup>
 
 	<!-- Deliberately NO reference to Core: that's what lets Core be

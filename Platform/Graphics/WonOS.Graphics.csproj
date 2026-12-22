@@ -3,14 +3,14 @@
   <!--
     The shared graphics library. Deliberately UI-framework-neutral: services
     draw against IGraphics without referencing WPF, and the GUI supplies the
-    WPF implementation. Referenced by BetterOS.Service, BetterOS.Core and
-    BetterOS.Gui.
+    WPF implementation. Referenced by WonOS.Service, WonOS.Core and
+    WonOS.Gui.
   -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>BetterOS.Graphics</RootNamespace>
+    <RootNamespace>WonOS.Graphics</RootNamespace>
   </PropertyGroup>
 
 </Project>

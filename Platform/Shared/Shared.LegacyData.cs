@@ -1,15 +1,15 @@
-namespace BetterOS.Shared;
+namespace WonOS.Shared;
 
-// BetterOS used to be called Alexander, and its per-user data lived in %AppData%\Alexander. The first time any
-// BetterOS process starts, this copies that folder into %AppData%\BetterOS so settings, databases, notes and usage
+// WonOS used to be called Alexander, and its per-user data lived in %AppData%\Alexander. The first time any
+// WonOS process starts, this copies that folder into %AppData%\WonOS so settings, databases, notes and usage
 // carry over. It only copies: nothing is moved or deleted (the old folder stays as a backup; remove it by hand
 // when you are happy), files already in the new folder are never overwritten, and every process may call it
 // (a named mutex lines them up). The marker file is written only after a copy with no failures, so a locked
-// file is retried on the next start. The GUI host compiles this same file (a link in BetterOS.Gui.csproj),
+// file is retried on the next start. The GUI host compiles this same file (a link in WonOS.Gui.csproj),
 // because it reads its settings before any Shell, and so before AppPaths, exists.
 public static class LegacyData {
 	public const string OldFolderName = "Alexander";
-	public const string NewFolderName = "BetterOS";
+	public const string NewFolderName = "WonOS";
 	public const string Marker = ".migrated-from-alexander";
 
 	public static void MigrateAppData() {
@@ -24,7 +24,7 @@ public static class LegacyData {
 				return true;
 			}
 
-			using var gate = new Mutex(false, "Local\\BetterOS.LegacyData");
+			using var gate = new Mutex(false, "Local\\WonOS.LegacyData");
 			var owned = false;
 
 			try {
@@ -61,7 +61,7 @@ public static class LegacyData {
 		}
 	}
 
-	// The application's own state database is rebuilt at every start under its new name (BetterOS.adb); copying the
+	// The application's own state database is rebuilt at every start under its new name (WonOS.adb); copying the
 	// old Alexander.adb would only leave a stale second one in the Database panel.
 	private static bool IsRebuilt(string file) {
 		var name = Path.GetFileName(file);

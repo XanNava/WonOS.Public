@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace BetterOS.Shell;
+namespace WonOS.Shell;
 
 // Candidates come from Core (IDT.GetCompletions, called fresh on every
 // keystroke), but the actual terminal drawing lives here - completion is

@@ -1,4 +1,4 @@
-namespace BetterOS.Graphics;
+namespace WonOS.Graphics;
 
 // The drawing surface a ServiceView renders onto. Coordinates are
 // device-independent pixels with (0,0) at the view's top-left. The GUI

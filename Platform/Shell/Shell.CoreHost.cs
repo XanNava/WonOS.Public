@@ -1,9 +1,9 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-using BetterOS.Contracts;
+using WonOS.Contracts;
 
-namespace BetterOS.Shell;
+namespace WonOS.Shell;
 
 internal sealed class CoreHost : IAsyncDisposable {
 	private PluginLoadContext? context;
@@ -43,9 +43,9 @@ internal sealed class CoreHost : IAsyncDisposable {
 			}
 		}
 
-		var entryPointType = assembly.GetType("BetterOS.Core.CoreEntryPoint")
+		var entryPointType = assembly.GetType("WonOS.Core.CoreEntryPoint")
 			?? throw new InvalidOperationException(
-				"BetterOS.Core.CoreEntryPoint was not found in the " +
+				"WonOS.Core.CoreEntryPoint was not found in the " +
 				"built Core assembly.");
 
 		IDT instance;
@@ -127,7 +127,7 @@ internal sealed class CoreHost : IAsyncDisposable {
 		if (candidates.Count == 0) {
 			return $"CoreEntryPoint.{name} was not found in {coreAssemblyPath} " +
 				$"(built {File.GetLastWriteTime(coreAssemblyPath):g}). " +
-				"That Core build is out of date - rebuild BetterOS.Core.";
+				"That Core build is out of date - rebuild WonOS.Core.";
 		}
 
 		var details = candidates

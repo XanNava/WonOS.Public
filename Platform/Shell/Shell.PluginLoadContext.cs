@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Runtime.Loader;
 
-namespace BetterOS.Shell;
+namespace WonOS.Shell;
 
 // One instance per Core "generation." isCollectible:true is what makes
 // Unload() possible at all - without it this would behave like the
@@ -12,7 +12,7 @@ internal sealed class PluginLoadContext : AssemblyLoadContext {
 	public PluginLoadContext(string coreAssemblyPath)
 		: base(name: $"Core-{Guid.NewGuid():N}", isCollectible: true) {
 
-		// Reads BetterOS.Platform.Core.deps.json beside the dll, so this
+		// Reads WonOS.Platform.Core.deps.json beside the dll, so this
 		// context can locate Core's own package dependencies
 		// (Microsoft.Extensions.*, etc.) without Shell knowing about them.
 		resolver = new AssemblyDependencyResolver(coreAssemblyPath);
@@ -27,7 +27,7 @@ internal sealed class PluginLoadContext : AssemblyLoadContext {
 		// loaded there, e.g. framework assemblies).
 		// Graphics is shared the same way, so ServiceView / IServiceViewProvider
 		// from Core are the types the Shell's HostSession knows.
-		if (assemblyName.Name is "BetterOS.Contracts" or "BetterOS.Graphics") {
+		if (assemblyName.Name is "WonOS.Contracts" or "WonOS.Graphics") {
 			return null;
 		}
 
@@ -54,9 +54,9 @@ internal sealed class PluginLoadContext : AssemblyLoadContext {
 
 	// Loads from bytes, like CoreHost does for Core itself, so the files in
 	// Core's bin folder stay unlocked. LoadFromAssemblyPath would hold
-	// BetterOS.Shared.dll, BetterOS.Service.dll, ... open for the life of
+	// WonOS.Shared.dll, WonOS.Service.dll, ... open for the life of
 	// the process, and /rebuild's "dotnet build" then can't copy the new
-	// versions over them (MSB3027 "file is locked by BetterOS"). The .pdb
+	// versions over them (MSB3027 "file is locked by WonOS"). The .pdb
 	// goes along when present, so breakpoints and line numbers still work.
 	private Assembly LoadUnlocked(string path) {
 		using var assembly = new MemoryStream(File.ReadAllBytes(path));

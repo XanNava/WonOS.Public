@@ -3,7 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
-namespace BetterOS.Services.Database;
+namespace WonOS.Services.Database;
 
 // A database that lives in one file (JSON, ".adb"): tables of rows, an id for
 // every row, and references - a column that holds the ids of another table's

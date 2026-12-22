@@ -1,7 +1,7 @@
-using BetterOS.Services.Contracts;
-using BetterOS.Shared;
+using WonOS.Services.Contracts;
+using WonOS.Shared;
 
-namespace BetterOS.Services.ToolPacks;
+namespace WonOS.Services.ToolPacks;
 
 // Builds a ToolPack by running a program's help and parsing it
 // (HelpTextParser): the top-level page lists subcommands, then each

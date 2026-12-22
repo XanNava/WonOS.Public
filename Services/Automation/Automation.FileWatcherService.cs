@@ -1,6 +1,6 @@
-using BetterOS.Shared;
+using WonOS.Shared;
 
-namespace BetterOS.Services.Automation;
+namespace WonOS.Services.Automation;
 
 // "watch" - uses a FileSystemWatcher on the definition's folder and runs
 // its command whenever a matching file event fires. Overlapping runs

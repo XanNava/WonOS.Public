@@ -1,8 +1,8 @@
 using System.Text.Json.Nodes;
 
-using BetterOS.Services.AI;
+using WonOS.Services.AI;
 
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 // An AI step's autocompact setting (the gear line under an AI step, in the Worker
 // window and in the command window's workers list): once the conversation is

@@ -4,11 +4,11 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
-namespace BetterOS.Services.AI;
+namespace WonOS.Services.AI;
 
 // The Claude desktop app's own usage, as its window words it ("Weekly ·
 // Fable: 28%, Resets Wed 6:00 PM"), kept in
-// %AppData%\BetterOS\claude-app-usage.json.
+// %AppData%\WonOS\claude-app-usage.json.
 //
 // The GUI's panels write it after each AI request they make (their
 // ClaudeApp). That alone leaves it as old as the last request - so here it
@@ -16,7 +16,7 @@ namespace BetterOS.Services.AI;
 // refreshes, and by whatever wants to stop before the usage runs out. The
 // reading is done by the panels' own script (its read-only "status" action:
 // the usage button's name, through UI Automation - nothing is clicked, the
-// window isn't brought forward), which they leave in %TEMP%\BetterOS\claude-app.
+// window isn't brought forward), which they leave in %TEMP%\WonOS\claude-app.
 public static class ClaudeAppUsage {
 	public sealed record Reading(string Text, double? Percent, DateTimeOffset At) {
 		public TimeSpan Age => DateTimeOffset.Now - At;
@@ -26,9 +26,9 @@ public static class ClaudeAppUsage {
 	private static long lastTry = long.MinValue;
 
 	public static string FilePath => Path.Combine(
-		Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "BetterOS", "claude-app-usage.json");
+		Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "WonOS", "claude-app-usage.json");
 
-	private static string ScriptFolder => Path.Combine(Path.GetTempPath(), "BetterOS", "claude-app");
+	private static string ScriptFolder => Path.Combine(Path.GetTempPath(), "WonOS", "claude-app");
 
 	// What was read last; null when there's no reading.
 	public static Reading? Read() {

@@ -1,4 +1,4 @@
-namespace BetterOS.Services.Contracts;
+namespace WonOS.Services.Contracts;
 
 // Read-only view of the shell's current folder, so a service layer can
 // resolve relative paths the same way the built-in file commands do

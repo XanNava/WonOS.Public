@@ -1,4 +1,4 @@
-namespace BetterOS.Graphics;
+namespace WonOS.Graphics;
 
 [Flags]
 public enum KeyModifiers {
@@ -33,7 +33,7 @@ public interface IViewHost {
 }
 
 // What kind of thing a view is: the GUI colours its tab icon by it - blue for System (parts of
-// BetterOS itself), grey for Application (a module you work in: the game, a tool), purple for
+// WonOS itself), grey for Application (a module you work in: the game, a tool), purple for
 // Automation (workers and AI). The same three groups as the GUI's PanelGroup; the colours are the
 // GUI theme's, so a view names its group, never a colour.
 public enum ViewGroup {

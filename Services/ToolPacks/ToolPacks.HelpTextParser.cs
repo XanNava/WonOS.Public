@@ -1,8 +1,8 @@
 using System.Text.RegularExpressions;
 
-using BetterOS.Services.Contracts;
+using WonOS.Services.Contracts;
 
-namespace BetterOS.Services.ToolPacks;
+namespace WonOS.Services.ToolPacks;
 
 // Reads one page of a program's help output into subcommands and flags.
 // There's no standard for help text, so this follows the layout most

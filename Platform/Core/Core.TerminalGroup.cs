@@ -1,9 +1,9 @@
 using System.Text.Json.Nodes;
 
-using BetterOS.Contracts;
-using BetterOS.Shared;
+using WonOS.Contracts;
+using WonOS.Shared;
 
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 // "terminal.group" {heading, text, folder?} -> {shown: true}: shows a block
 // of output in this Shell's command window as its own group - the heading

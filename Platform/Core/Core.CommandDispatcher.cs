@@ -1,6 +1,6 @@
-using BetterOS.Contracts;
+using WonOS.Contracts;
 
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 public sealed class CommandDispatcher {
 	private readonly CommandCatalog catalog;

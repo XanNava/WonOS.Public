@@ -1,8 +1,8 @@
-using BetterOS.Contracts;
-using BetterOS.Services.Automation;
-using BetterOS.Shared;
+using WonOS.Contracts;
+using WonOS.Services.Automation;
+using WonOS.Shared;
 
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 public sealed class CoreCommandHandlers(
 	CommandCatalog catalog,

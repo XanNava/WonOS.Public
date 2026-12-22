@@ -1,17 +1,17 @@
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BetterOS.Services.Connections;
+namespace WonOS.Services.Connections;
 
-// The only place the connections module's interfaces are bound to classes (compare AddBetterOSNightreign).
+// The only place the connections module's interfaces are bound to classes (compare AddWonOSNightreign).
 public static class ConnectionsServiceCollectionExtensions {
-	public static IServiceCollection AddBetterOSConnections(this IServiceCollection services) {
+	public static IServiceCollection AddWonOSConnections(this IServiceCollection services) {
 		services.AddSingleton<ConnectionVault>();
 		services.AddSingleton<ConnectionConfig>();
 		services.AddSingleton<NetHealth>();
 		services.AddSingleton<PageDataToken>();
 		services.AddSingleton<PageDataStore>();
 		services.AddSingleton<PageDataReceiver>();
-		services.AddBetterOSRouters();
+		services.AddWonOSRouters();
 		return services;
 	}
 }

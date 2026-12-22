@@ -1,7 +1,7 @@
-using BetterOS.Contracts;
-using BetterOS.Services.Desktop;
+using WonOS.Contracts;
+using WonOS.Services.Desktop;
 
-namespace BetterOS.Services.Nightreign;
+namespace WonOS.Services.Nightreign;
 
 // The two services as hosts list them (the GUI's Services panel, and the
 // terminal's [svc] group): the screen capture and the encoder. Each says in

@@ -1,16 +1,16 @@
 using Microsoft.Extensions.DependencyInjection;
 
-using BetterOS.Shared;
+using WonOS.Shared;
 
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 // Registration grouped by concern, the same convention ASP.NET Core apps
 // use (AddControllers(), AddSwaggerGen(), ...) - keeps CoreEntryPoint.Create
 // itself readable as the app grows. Service modules own their own
-// registration (AddBetterOSFolderServices in BetterOS.Services.Automation,
-// AddBetterOSAi in BetterOS.Services.AI).
+// registration (AddWonOSFolderServices in WonOS.Services.Automation,
+// AddWonOSAi in WonOS.Services.AI).
 internal static class ServiceCollectionExtensions {
-	public static IServiceCollection AddBetterOSShared(
+	public static IServiceCollection AddWonOSShared(
 		this IServiceCollection services,
 		AppPaths paths) {
 
@@ -22,7 +22,7 @@ internal static class ServiceCollectionExtensions {
 		return services;
 	}
 
-	public static IServiceCollection AddBetterOSCore(
+	public static IServiceCollection AddWonOSCore(
 		this IServiceCollection services) {
 
 		services.AddSingleton<CommandCatalog>();
@@ -52,8 +52,8 @@ internal static class ServiceCollectionExtensions {
 		services.AddSingleton<ICallHandler, ChatCallHandler>();
 		services.AddSingleton<ICallHandler, TerminalGroupCallHandler>();
 		services.AddSingleton<ICallHandler, DesktopCallHandler>();
-		services.AddBetterOSDatabaseCalls();
-		services.AddBetterOSConnectionCalls();
+		services.AddWonOSDatabaseCalls();
+		services.AddWonOSConnectionCalls();
 
 		return services;
 	}
@@ -61,7 +61,7 @@ internal static class ServiceCollectionExtensions {
 	// The shell layer's own command groups. Service command layers are
 	// not registered here: each service registers its IServiceCommandLayer
 	// itself, and CommandCatalog/CommandDispatcher pick them all up.
-	public static IServiceCollection AddBetterOSCommandHandlers(
+	public static IServiceCollection AddWonOSCommandHandlers(
 		this IServiceCollection services) {
 
 		services.AddSingleton<ICommandHandler, CoreCommandHandlers>();

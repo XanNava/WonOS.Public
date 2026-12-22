@@ -1,17 +1,17 @@
 using System.Text;
 using System.Threading.Channels;
 
-using BetterOS.Contracts;
-using BetterOS.Graphics;
-using BetterOS.Hosting;
-using BetterOS.Services.Contracts;
+using WonOS.Contracts;
+using WonOS.Graphics;
+using WonOS.Hosting;
+using WonOS.Services.Contracts;
 
-namespace BetterOS.Shell;
+namespace WonOS.Shell;
 
-// Host mode: the Shell run by BetterOS.Gui (with --host) instead of a
+// Host mode: the Shell run by WonOS.Gui (with --host) instead of a
 // person at a console. The Shell still does everything it always does -
 // builds Core, loads it through CoreHost, handles /rebuild - but talks to
-// the GUI over stdin/stdout (BetterOS.Hosting protocol) instead of
+// the GUI over stdin/stdout (WonOS.Hosting protocol) instead of
 // drawing a prompt:
 //
 //   * Anything written to the console - build output included - becomes

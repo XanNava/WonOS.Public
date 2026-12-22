@@ -1,4 +1,4 @@
-namespace BetterOS.Shared;
+namespace WonOS.Shared;
 
 public sealed class AppPaths {
 	// shellBaseDirectory is the Shell exe's own folder (AppContext.BaseDirectory
@@ -15,13 +15,13 @@ public sealed class AppPaths {
 		GlobalRoot = Path.Combine(
 			Environment.GetFolderPath(
 				Environment.SpecialFolder.ApplicationData),
-			"BetterOS");
+			"WonOS");
 
 		StateFolder = Path.Combine(GlobalRoot, "state");
 		Directory.CreateDirectory(StateFolder);
 	}
 
-	// The folder BetterOS was launched from - the starting point for
+	// The folder WonOS was launched from - the starting point for
 	// /cd, before the user moves anywhere else. Not necessarily the
 	// CURRENT folder at any later point; see AppState.CurrentFolder for
 	// that.

@@ -1,4 +1,4 @@
-namespace BetterOS.Services.Contracts;
+namespace WonOS.Services.Contracts;
 
 // What /help prints, what flag validation checks against, and what
 // tab-completion suggests for one command.

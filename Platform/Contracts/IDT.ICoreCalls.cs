@@ -1,4 +1,4 @@
-namespace BetterOS.Contracts;
+namespace WonOS.Contracts;
 
 // Named calls into Core, with JSON in and out: the one generic way for a
 // host (and through it the GUI's hot panels) to reach a Core capability.

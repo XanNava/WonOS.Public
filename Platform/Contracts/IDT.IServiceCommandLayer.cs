@@ -1,6 +1,6 @@
-using BetterOS.Contracts;
+using WonOS.Contracts;
 
-namespace BetterOS.Services.Contracts;
+namespace WonOS.Services.Contracts;
 
 // A service's own command layer. Registering one in DI as
 // IServiceCommandLayer is all it takes to hook it into the shell

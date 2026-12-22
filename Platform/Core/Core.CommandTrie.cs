@@ -1,4 +1,4 @@
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 // A standard prefix tree (trie), built once from the catalog's command
 // texts. ConsoleLineReader (in Shell) calls this on every keystroke while

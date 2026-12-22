@@ -1,8 +1,8 @@
 using System.Xml.Linq;
 
-using BetterOS.Shared;
+using WonOS.Shared;
 
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 public sealed record AppVersion(string? Number, string? Notes, string Path, bool Found);
 

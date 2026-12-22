@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace BetterOS.Shared;
+namespace WonOS.Shared;
 
 public static class JsonFiles {
 	public static JsonSerializerOptions Options { get; } =

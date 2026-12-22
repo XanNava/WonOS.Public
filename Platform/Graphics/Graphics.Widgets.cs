@@ -1,4 +1,4 @@
-namespace BetterOS.Graphics;
+namespace WonOS.Graphics;
 
 // Small immediate-mode helpers so every service doesn't reinvent buttons
 // and text trimming. Lay out in Render, draw, keep the instances around

@@ -1,13 +1,13 @@
-using BetterOS.Contracts;
-using BetterOS.Graphics;
-using BetterOS.Services.Contracts;
+using WonOS.Contracts;
+using WonOS.Graphics;
+using WonOS.Services.Contracts;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BetterOS.Services.Automation;
+namespace WonOS.Services.Automation;
 
 // Everything the automation service needs, registered by the service
-// itself so Core only has to call AddBetterOSFolderServices().
+// itself so Core only has to call AddWonOSFolderServices().
 public static class AutomationServiceCollectionExtensions {
 	// Folder-worker service TYPES (repeat, watch, ...) and the registry
 	// that constructs fresh instances of them on demand. Each type is
@@ -15,7 +15,7 @@ public static class AutomationServiceCollectionExtensions {
 	// running instance at once. Registering a new type is one
 	// AddTransient line plus one factory-map entry - nothing about the
 	// command layer or Core needs to change for it.
-	public static IServiceCollection AddBetterOSFolderServices(
+	public static IServiceCollection AddWonOSFolderServices(
 		this IServiceCollection services) {
 
 		services.AddTransient<RepeatingCommandService>();

@@ -6,19 +6,22 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using WonOS.Shared.Routing;
 
-namespace BetterOS.Services.Connections;
+namespace WonOS.Services.Connections;
 
-// The page reader's BetterOS side. A small Chrome extension (BetterOS.UI.Browser\page-reader) reads the page the user
+// The page reader's WonOS side. A small Chrome extension (WonOS.UI.Browser\page-reader) reads the page the user
 // has open - a bank, a utility - keeps only a whitelist of fields (balances, recent transactions, an amount due ...) and
 // posts them here, to 127.0.0.1 only. This file is what stands between that post and anything stored:
-//   * PageDataReceiver: a tiny HTTP server on 127.0.0.1 (fixed port, ConnectionConfig.PagePort). Off until the user makes
-//     a token; then it checks the Host header (no DNS-rebinding), refuses a browser page's Origin (only the extension's),
+//   * PageDataReceiver: a tiny HTTP server on 127.0.0.1, on a port of its own that it lists in %AppData%\WonOS\instances;
+//     the extension posts to ConnectionConfig.PagePort, a front door (Shared.Router) that whichever WonOS holds it keeps
+//     and that forwards to the instance named in the request's X-WonOS-Instance header (or to the only one there is).
+//     Off until the user makes a token; then it checks the Host header (no DNS-rebinding), refuses a browser page's Origin (only the extension's),
 //     checks the bearer token (kept only as a salted hash, compared in constant time), size-limits the body, and
 //     rate-limits (and pauses after bad tokens).
 //   * PageDataFilter: whatever arrives is cut down AGAIN to the whitelist of its profile - unknown keys dropped, text
 //     clipped, anything shaped like an account / routing / card number masked to its last 4, e-mails and phone numbers
-//     removed - so even a changed or hostile extension cannot make BetterOS keep more than the whitelist.
+//     removed - so even a changed or hostile extension cannot make WonOS keep more than the whitelist.
 //   * PageDataStore: the result, encrypted for this Windows account (ConnectionVault), with an expiry (a few days by
 //     default) after which it is deleted; the Services tab has a button that deletes it now.
 // Read-only throughout: nothing here ever clicks, submits, transfers or pays; there is no call that sends anything out.
@@ -397,13 +400,25 @@ public sealed class PageDataReceiver(ConnectionConfig config, PageDataToken toke
 	private CancellationTokenSource? stop;
 	private Task? loop;
 	private TcpListener? listener;
+	private readonly InstanceRegistry registry = new();
+	private FrontDoor? frontDoor;
+	private volatile int ownPort;
 	private int badTokens;
 	private DateTimeOffset badSince = DateTimeOffset.MinValue;
 	private DateTimeOffset pausedUntil = DateTimeOffset.MinValue;
 
 	public bool Listening => listener is not null;
 
+	// The port the page reader posts to (the front door's: ConnectionConfig.PagePort).
 	public int Port => config.PagePort;
+
+	// The port this receiver listens on itself (0 while it is not listening), the instance it is listed under, and whether this
+	// process is the one that holds the front port now (else another WonOS does, and forwards here by the instance header).
+	public int OwnPort => ownPort;
+
+	public string? Instance { get; private set; }
+
+	public bool HoldsFrontPort => frontDoor?.Holding == true;
 
 	public string? LastError { get; private set; }
 
@@ -440,32 +455,52 @@ public sealed class PageDataReceiver(ConnectionConfig config, PageDataToken toke
 		Stop();
 	}
 
-	// Another Shell may hold the port (only one can); this one tries again every 15 seconds, so it takes over when that one closes.
+	// This Shell listens on a port of its own, lists it in the instance registry and runs a front door for the page reader's port
+	// (Shared.Router): whichever WonOS got ConnectionConfig.PagePort first keeps it and forwards to the instance each request names.
+	// Only one Shell of an instance reads pages - the registry name is exclusive, as the port was - so another Shell of it tries
+	// again every 15 seconds and takes over when that one closes.
 	private async Task RunAsync(CancellationToken cancellationToken) {
 		while (!cancellationToken.IsCancellationRequested) {
 			TcpListener? trying = null;
+			InstanceLease? lease = null;
+			FrontDoor? door = null;
 
 			try {
-				trying = new TcpListener(IPAddress.Loopback, config.PagePort) { ExclusiveAddressUse = true };
+				trying = new TcpListener(IPAddress.Loopback, 0) { ExclusiveAddressUse = true };
 				trying.Start(8);
-				lock (gate) {
-					listener = trying;
+				var own = ((IPEndPoint)trying.LocalEndpoint).Port;
+				var name = RouterNames.Wanted();
+				lease = registry.TryRegister(name, "page", own);
+
+				if (lease is null) {
+					LastError = $"Another WonOS Shell of the instance '{name}' already reads pages; trying again.";
 				}
+				else {
+					lock (gate) {
+						listener = trying;
+					}
 
-				LastError = null;
+					ownPort = own;
+					Instance = lease.Name;
+					door = new FrontDoor(registry, new RouteOptions { Service = "page", AllowedHosts = [$"127.0.0.1:{config.PagePort}"] }, config.PagePort);
+					door.Start();
+					frontDoor = door;
+					LastError = null;
 
-				while (!cancellationToken.IsCancellationRequested) {
-					var client = await trying.AcceptTcpClientAsync(cancellationToken);
-					_ = Task.Run(() => HandleAsync(client, cancellationToken), CancellationToken.None);
+					while (!cancellationToken.IsCancellationRequested) {
+						var client = await trying.AcceptTcpClientAsync(cancellationToken);
+						_ = Task.Run(() => HandleAsync(client, cancellationToken), CancellationToken.None);
+					}
 				}
 			}
 			catch (OperationCanceledException) {
 				break;
 			}
 			catch (SocketException exception) {
-				LastError = exception.SocketErrorCode == SocketError.AddressAlreadyInUse
-					? $"Port {config.PagePort} is held by another BetterOS Shell (or another program); trying again."
-					: $"Can't listen on 127.0.0.1:{config.PagePort}: {exception.Message}";
+				LastError = $"Can't listen on 127.0.0.1: {exception.Message}";
+			}
+			catch (Exception exception) when (exception is IOException or UnauthorizedAccessException) {
+				LastError = $"Can't list this instance for the page reader's front door: {exception.Message}";
 			}
 			catch (ObjectDisposedException) {
 				break;
@@ -477,6 +512,11 @@ public sealed class PageDataReceiver(ConnectionConfig config, PageDataToken toke
 					}
 				}
 
+				ownPort = 0;
+				Instance = null;
+				frontDoor = null;
+				door?.Dispose();
+				lease?.Dispose();
 				trying?.Stop();
 			}
 
@@ -543,7 +583,9 @@ public sealed class PageDataReceiver(ConnectionConfig config, PageDataToken toke
 		}
 
 		// Only a request meant for this port by name: a web page tricked into resolving another name to 127.0.0.1 is turned away.
-		if (!request.Headers.TryGetValue("host", out var host) || !host.Equals($"127.0.0.1:{config.PagePort}", StringComparison.OrdinalIgnoreCase)) {
+		// (Through the front door the Host is this receiver's own address, which the door rewrote after checking the name the page reader uses.)
+		if (!request.Headers.TryGetValue("host", out var host)
+			|| !(host.Equals($"127.0.0.1:{config.PagePort}", StringComparison.OrdinalIgnoreCase) || host.Equals($"127.0.0.1:{OwnPort}", StringComparison.OrdinalIgnoreCase))) {
 			return (400, Error("Wrong Host header."));
 		}
 
@@ -584,11 +626,11 @@ public sealed class PageDataReceiver(ConnectionConfig config, PageDataToken toke
 				}
 			}
 
-			return (401, Error("The token is wrong or has been replaced: paste BetterOS's current one into the extension."));
+			return (401, Error("The token is wrong or has been replaced: paste WonOS's current one into the extension."));
 		}
 
 		if (request.Method == "GET" && request.Path == "/v1/ping") {
-			return (200, new JsonObject { ["ok"] = true, ["app"] = "BetterOS", ["profiles"] = new JsonArray([.. PageProfiles.All.Select(profile => (JsonNode?)JsonValue.Create(profile.Id))]) });
+			return (200, new JsonObject { ["ok"] = true, ["app"] = "WonOS", ["profiles"] = new JsonArray([.. PageProfiles.All.Select(profile => (JsonNode?)JsonValue.Create(profile.Id))]) });
 		}
 
 		if (request.Method == "POST" && request.Path == "/v1/page") {

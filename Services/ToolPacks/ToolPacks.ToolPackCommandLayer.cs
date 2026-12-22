@@ -1,12 +1,12 @@
-using BetterOS.Contracts;
-using BetterOS.Services.Contracts;
-using BetterOS.Shared;
+using WonOS.Contracts;
+using WonOS.Services.Contracts;
+using WonOS.Shared;
 
-namespace BetterOS.Services.ToolPacks;
+namespace WonOS.Services.ToolPacks;
 
 // Manages tool packs: "/tool learn --command=git" reads git's help into
 // a pack, and from then on "?git " completes git's subcommands and
-// flags. Registered by AddBetterOSToolPacks.
+// flags. Registered by AddWonOSToolPacks.
 public sealed class ToolPackCommandLayer(
 	IToolPackStore store,
 	ToolPackLearner learner,

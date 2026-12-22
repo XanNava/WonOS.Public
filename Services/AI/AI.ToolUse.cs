@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
 
-namespace BetterOS.Services.AI;
+namespace WonOS.Services.AI;
 
 // One round of a conversation where the AI can use tools (Anthropic's tool
 // use): the reply's content blocks exactly as the API sent them - thinking

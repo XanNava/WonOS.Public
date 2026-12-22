@@ -1,4 +1,4 @@
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 // Which service command layer currently has control; null means the
 // shell layer. Set by "/<layer>" (ServiceLayerHandler), cleared by /exit

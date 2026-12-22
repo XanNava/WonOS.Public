@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Text;
 
-namespace BetterOS.Services.Explorer;
+namespace WonOS.Services.Explorer;
 
 // user32 imports and the two COM interfaces ExplorerShell needs. The
 // console-attach and AllowSetForegroundWindow imports from the standalone

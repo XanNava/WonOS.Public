@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 
-namespace BetterOS.Services.Explorer;
+namespace WonOS.Services.Explorer;
 
 internal sealed class Tab {
 	public required string Path { get; init; }

@@ -2,12 +2,12 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-using BetterOS.Services.AI;
-using BetterOS.Services.Connections;
+using WonOS.Services.AI;
+using WonOS.Services.Connections;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 // The named calls the Services panel makes (ARCHITECTURE section 5). Networking and storage are in Services\Connections and
 // Services\AI; these only turn JSON into calls and back. Nothing here ever returns, logs or echoes a token.
@@ -41,7 +41,7 @@ internal static class ConnectionCallRegistration {
 
 	private static JsonNode Node<T>(T value) => JsonSerializer.SerializeToNode(value, Web)!;
 
-	public static IServiceCollection AddBetterOSConnectionCalls(this IServiceCollection services) {
+	public static IServiceCollection AddWonOSConnectionCalls(this IServiceCollection services) {
 		void Add(string name, Func<IServiceProvider, JsonObject, CancellationToken, Task<JsonNode?>> run) {
 			services.AddSingleton<ICallHandler>(provider => new FuncCallHandler(name, (payload, token) => run(provider, payload, token)));
 		}
@@ -127,6 +127,9 @@ internal static class ConnectionCallRegistration {
 			["tokenSet"] = token.IsSet,
 			["tokenCreated"] = token.CreatedAt?.ToString("o"),
 			["port"] = receiver.Port,
+			["ownPort"] = receiver.OwnPort,
+			["instance"] = receiver.Instance,
+			["holdsFrontPort"] = receiver.HoldsFrontPort,
 			["listening"] = receiver.Listening,
 			["lastError"] = receiver.LastError,
 			["lastReceived"] = receiver.LastReceived?.ToString("o"),

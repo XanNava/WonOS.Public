@@ -1,8 +1,8 @@
 using System.Globalization;
 
-using BetterOS.Graphics;
+using WonOS.Graphics;
 
-namespace BetterOS.Services.Nightreign;
+namespace WonOS.Services.Nightreign;
 
 // The module's tab (View > Service views, or a command window's Views).
 internal sealed class GameEventViewProvider(IGameEvents events, IRecordingEncoder encoder) : IServiceViewProvider {

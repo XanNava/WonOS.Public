@@ -4,10 +4,10 @@
 		<TargetFramework>net8.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<RootNamespace>BetterOS.Platform.Contracts</RootNamespace>
+		<RootNamespace>WonOS.Platform.Contracts</RootNamespace>
 		<!-- Keep the assembly name the Shell's PluginLoadContext shares
 		     across the Core boundary (the project file was renamed to IDT). -->
-		<AssemblyName>BetterOS.Contracts</AssemblyName>
+		<AssemblyName>WonOS.Contracts</AssemblyName>
 	</PropertyGroup>
 
 </Project>

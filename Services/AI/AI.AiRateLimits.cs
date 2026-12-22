@@ -2,7 +2,7 @@ using System.Collections.Concurrent;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
-namespace BetterOS.Services.AI;
+namespace WonOS.Services.AI;
 
 // The provider's own request and token limits for each AI client, as its
 // latest response reported them in headers:

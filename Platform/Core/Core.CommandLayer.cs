@@ -1,8 +1,8 @@
-using BetterOS.Contracts;
-using BetterOS.Services.Automation;
-using BetterOS.Shared;
+using WonOS.Contracts;
+using WonOS.Services.Automation;
+using WonOS.Shared;
 
-namespace BetterOS.Core;
+namespace WonOS.Core;
 
 // The shell command layer. Implements IDT so the Shell can drive this
 // without ever holding a concrete reference to a type from this
@@ -53,7 +53,7 @@ public sealed class CommandLayer(
 				: paths.LaunchFolder);
 
 		systemShell.WarmUp();
-		log.WriteLine("BetterOS started.");
+		log.WriteLine("WonOS started.");
 
 		return null;
 	}

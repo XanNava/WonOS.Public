@@ -1,12 +1,12 @@
 using System.Text;
 using System.Threading.Channels;
 
-using BetterOS.Contracts;
-using BetterOS.Graphics;
-using BetterOS.Hosting;
-using BetterOS.Services.Contracts;
+using WonOS.Contracts;
+using WonOS.Graphics;
+using WonOS.Hosting;
+using WonOS.Services.Contracts;
 
-namespace BetterOS.Shell;
+namespace WonOS.Shell;
 
 internal sealed partial class HostSession
 {

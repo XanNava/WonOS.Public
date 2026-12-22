@@ -1,6 +1,6 @@
 using System.Diagnostics;
 
-namespace BetterOS.Shared;
+namespace WonOS.Shared;
 
 public sealed record CommandResult(int ExitCode);
 
