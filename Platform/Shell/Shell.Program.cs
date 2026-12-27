@@ -189,14 +189,23 @@ async Task<int> RunHostModeAsync() {
 			// Core, so building the Shell (or "dotnet run") never rebuilds
 			// it, and a stale WonOS.Core.dll would load silently. An
 			// up-to-date build is incremental and quick.
-			session.ReportStage(HostStages.Building, "Building Core…");
+			//
+			// One exception. The GUI starts several command windows' Shells
+			// together once the first one is ready and nothing has been saved
+			// since: it tells them so (WONOS_CORE_BUILT), and they load
+			// what it built instead of each building it again, in turn.
+			if (TakeCoreBuilt() && File.Exists(coreAssemblyPath)) {
+				Console.WriteLine("Core was just built for another command window - loading it.");
+			} else {
+				session.ReportStage(HostStages.Building, "Building Core…");
 
-			if (!await RunDotnetBuildAsync(coreProjectPath, launchFolder, session.Stopping)) {
-				session.ReportStage(
-					HostStages.Failed,
-					"Core failed to build. Fix the errors above, then use Restart.",
-					isError: true);
-				return 1;
+				if (!await RunDotnetBuildAsync(coreProjectPath, launchFolder, session.Stopping)) {
+					session.ReportStage(
+						HostStages.Failed,
+						"Core failed to build. Fix the errors above, then use Restart.",
+						isError: true);
+					return 1;
+				}
 			}
 
 			session.ReportStage(HostStages.Loading, "Loading Core…");
@@ -235,6 +244,15 @@ async Task<int> RunHostModeAsync() {
 	finally {
 		await coreHost.DisposeAsync();
 	}
+}
+
+// The GUI's word that Core is already built (see RunHostModeAsync). Read once and taken out of this
+// process's environment, so nothing the Shell starts inherits it.
+static bool TakeCoreBuilt() {
+	const string name = "WONOS_CORE_BUILT";
+	var built = Environment.GetEnvironmentVariable(name) == "1";
+	Environment.SetEnvironmentVariable(name, null);
+	return built;
 }
 
 static async Task PrintStartupMessageAsync(

@@ -44,7 +44,9 @@ Core changes, and either runs a console prompt or, with `--host`, talks to the G
    (`Platform\Core\WonOS.Core.csproj`) and the built assembly
    (`Platform\Core\bin\<Debug|Release>\net8.0\WonOS.Core.dll`). Debug or Release follows how the Shell itself was
    built: they must match.
-2. In console mode, if the assembly isn't there it runs `dotnet build` on Core first. Host mode builds Core at start too.
+2. In console mode, if the assembly isn't there it runs `dotnet build` on Core first. Host mode builds Core at start too,
+   unless the GUI says another command window's Shell has just built it (`WONOS_CORE_BUILT=1`, set when several start
+   together); it then loads that build.
    `/rebuild --confirm` does the same and swaps. Every build holds `CoreBuildLock`, so Shells in separate command windows
    take turns.
 3. `CoreHost.LoadAsync` reads `WonOS.Core.dll` (and its `.pdb`) into memory and loads it from the stream into a new

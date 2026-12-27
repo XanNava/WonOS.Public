@@ -1,6 +1,6 @@
 # WonOS Software License
 
-**License Version 1.2 · Effective 2026-12-22**
+**License Version 1.3 · Effective 2026-12-22**
 
 > ## READ THIS BEFORE YOU USE THE SOFTWARE
 >
@@ -21,6 +21,7 @@
 | **AI** | **No AI of any kind on this code** (no scanning, no assistants, no training) unless the Licensor grants *you personally* permission. |
 | **Other limits** | No reverse engineering. Not for educational use. |
 | **Source** | Anyone can read it. Licensed users can change it for their own use. Sharing or selling it, changed or not, still needs permission. |
+| **Sharing** | Needs permission. If you pass it on at all, it is on you that whoever gets it knows this License and agrees to it (Section 6.7). |
 | **Authorship** | Downloading it means you agree that work made with AI under a human's complete guidance is that human's work, and you are held to that (Section 13). |
 | **Warranty** | None. No guarantee of any kind, including security. |
 | **Versions** | The Licensor may publish new license versions. Earlier versions of the Software stay covered, for use or viewing. |
@@ -225,6 +226,14 @@ Nothing in this License limits rights that a hosting platform's own terms (for e
 GitHub's Terms of Service) give its users over content published there, such as viewing
 or forking within that platform. Those rights stay on that platform and give no right to
 use the Software.
+
+### 6.7 If you share it
+
+If You give the Software, or any part of it, to anyone else, or let anyone else get it
+from You, You are responsible for making sure, before they receive it, that they know
+this License covers it and that they agree to it. If someone gets it from You without
+having agreed, You are answerable to the Licensor for that and for what they do with it.
+This gives no permission to share: Section 6.5 still applies.
 
 ## 7. AI Permission (leased per individual)
 
