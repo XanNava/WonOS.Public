@@ -1,5 +1,7 @@
 # WonOS
 
+**Download coming soon.**
+
 > **⚠️ Read the license before you use this software.**
 >
 > WonOS is **proprietary, source-available software, not open source.** Using it
